@@ -1,0 +1,18 @@
+{
+  "name": "geode-abacus",
+  "version": "1.0.0",
+  "description": "GEODE ABACUS - 2D educational crystal abacus puzzle game built with HTML5, CSS3, JavaScript, and Canvas.",
+  "scripts": {
+    "test": "node tests/game.test.js",
+    "start": "npx --yes serve ."
+  },
+  "keywords": [
+    "html5-game",
+    "canvas",
+    "educational",
+    "puzzle",
+    "abacus",
+    "mathematics"
+  ],
+  "license": "MIT"
+}

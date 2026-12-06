@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GEODE ABACUS — Crystal Puzzle Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Persistent Animated Cave Backdrop Canvas for Menus -->
+    <canvas id="menu-bg-canvas" class="menu-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- START / MAIN MENU SCREEN -->
+    <section id="screen-menu" class="screen screen--active" aria-label="Main Menu">
+      <div class="menu-container glass-panel">
+        <div class="brand-badge">2D EDUCATIONAL CRYSTAL PUZZLE</div>
+        <div class="title-lockup">
+          <div class="title-crystal-icon" aria-hidden="true">
+            <img src="assets/images/favicon.svg" alt="" width="56" height="56" />
+          </div>
+          <h1 class="game-title">GEODE ABACUS</h1>
+          <p class="game-subtitle">Harmonize the ancient quartz rods inside the luminous cavern.</p>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary menu">
+          <button id="btn-play" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-icon" aria-hidden="true">&#9654;</span>
+            <span>Play</span>
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary btn-lg" type="button">
+            <span class="btn-icon" aria-hidden="true">&#9670;</span>
+            <span>Level Selection</span>
+          </button>
+          <button id="btn-how-to-play" class="btn btn-secondary btn-lg" type="button">
+            <span class="btn-icon" aria-hidden="true">?</span>
+            <span>How to Play</span>
+          </button>
+          <button id="btn-sound-menu" class="btn btn-ghost btn-lg" type="button" aria-pressed="true">
+            <span class="btn-icon" aria-hidden="true">&#9835;</span>
+            <span id="sound-label-menu">Sound: ON</span>
+          </button>
+        </nav>
+
+        <div class="menu-instructions-card" aria-label="Quick Instructions">
+          <h2>Quick Cavern Briefing</h2>
+          <ul>
+            <li><strong>Slide Beads:</strong> Drag beads right across the glowing Quartz Divider (or use Arrow keys / WASD) to add their rod value to the total sum.</li>
+            <li><strong>Hit the Target:</strong> Match the level's exact Target Sum before the cavern timer runs out.</li>
+            <li><strong>Dodge Hazards:</strong> Avoid touching <strong>Red</strong> cycling barriers and moving <strong>Resonant Shards</strong> while sliding beads!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS SCREEN -->
+    <section id="screen-instructions" class="screen" aria-label="How to Play" hidden>
+      <div class="panel-container glass-panel">
+        <header class="panel-header">
+          <h2 class="panel-title">How to Play</h2>
+          <button id="btn-back-from-instructions" class="btn btn-ghost" type="button">&larr; Back</button>
+        </header>
+
+        <div class="instructions-grid">
+          <article class="info-card">
+            <h3>1. The Quartz Abacus</h3>
+            <p>Each horizontal rod has a crystal multiplier (such as <strong>&times;1</strong>, <strong>&times;2</strong>, <strong>&times;5</strong>, <strong>&times;10</strong>, <strong>&times;20</strong>). Beads on the left are resting (0). Slide beads across the glowing center divider to the right Active Zone to add their value.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>2. Mouse, Touch &amp; Keyboard</h3>
+            <p><strong>Mouse / Touch:</strong> Click and drag any bead along its rod, or tap/click a bead to slide it across.<br />
+            <strong>Keyboard:</strong> <code>&uarr;</code>/<code>&darr;</code> or <code>W</code>/<code>S</code> (or <code>1</code>&ndash;<code>5</code>) selects a rod; <code>&rarr;</code>/<code>&larr;</code> or <code>D</code>/<code>A</code> slides a bead; <code>Space</code>/<code>Enter</code> verifies your sum; <code>P</code> pauses.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>3. Barriers &amp; Crystal Shards</h3>
+            <p><span class="tag tag-cyan">Cyan / Clear</span> Safe to slide through.<br />
+            <span class="tag tag-amber">Amber</span> Warning — turning Red soon!<br />
+            <span class="tag tag-red">Red</span> Danger — colliding while moving a bead costs 1 life and knocks the bead back!<br />
+            <strong>Resonant Shards:</strong> Moving crystal shards patrol later caverns — time your slides carefully.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>4. Progression &amp; Scoring</h3>
+            <p>Complete all 5 chambers in order to unlock new levels. Faster clears, remaining lives, and balanced columns award bonus points and up to 3 crystal stars per level.</p>
+          </article>
+        </div>
+
+        <div class="panel-footer">
+          <button id="btn-play-from-instructions" class="btn btn-primary" type="button">Start Playing</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION SCREEN -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection" hidden>
+      <div class="panel-container glass-panel">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">Cavern Chambers</h2>
+            <p class="panel-subtitle">Complete each chamber to unlock the next deeper geode.</p>
+          </div>
+          <button id="btn-back-from-levels" class="btn btn-ghost" type="button">&larr; Back</button>
+        </header>
+
+        <div id="level-grid" class="level-grid" role="list"></div>
+
+        <footer class="panel-footer level-footer">
+          <div class="total-progress-badge">
+            Total Score: <strong id="total-campaign-score">0</strong>
+          </div>
+          <button id="btn-reset-progress" class="btn btn-danger-outline" type="button">Reset Progress</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay" hidden>
+      <header class="hud-bar glass-panel">
+        <div class="hud-group hud-level">
+          <span class="hud-label">LEVEL</span>
+          <strong id="hud-level-name" class="hud-value">1 · Crystal Awakening</strong>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="metric-pill metric-target">
+            <span class="hud-label">TARGET</span>
+            <strong id="hud-target" class="hud-value">5</strong>
+          </div>
+          <div class="metric-pill metric-sum">
+            <span class="hud-label">SUM</span>
+            <strong id="hud-sum" class="hud-value">0</strong>
+          </div>
+          <div class="metric-pill metric-timer" id="hud-timer-pill">
+            <span class="hud-label">TIMER</span>
+            <strong id="hud-timer" class="hud-value">02:00</strong>
+          </div>
+          <div class="metric-pill metric-score">
+            <span class="hud-label">SCORE</span>
+            <strong id="hud-score" class="hud-value">0</strong>
+          </div>
+          <div class="metric-pill metric-lives">
+            <span class="hud-label">LIVES</span>
+            <strong id="hud-lives" class="hud-value" aria-live="polite">&#9830;&#9830;&#9830;</strong>
+          </div>
+        </div>
+
+        <div class="hud-controls">
+          <button id="btn-sound-game" class="btn btn-icon-only" type="button" title="Toggle Sound" aria-label="Toggle Sound">&#9835;</button>
+          <button id="btn-pause" class="btn btn-icon-only" type="button" title="Pause (P)" aria-label="Pause">&#10074;&#10074;</button>
+          <button id="btn-restart" class="btn btn-icon-only" type="button" title="Restart Level (R)" aria-label="Restart Level">&#8635;</button>
+          <button id="btn-home" class="btn btn-icon-only" type="button" title="Main Menu" aria-label="Main Menu">&#8962;</button>
+        </div>
+      </header>
+
+      <div class="objective-strip">
+        <div id="hud-rule-badge" class="rule-badge">Objective: Reach target sum 5</div>
+        <div id="hud-feedback" class="feedback-pill" role="status" aria-live="polite">
+          Slide beads across the glowing divider to calculate.
+        </div>
+      </div>
+
+      <main class="canvas-stage">
+        <canvas id="game-canvas" aria-label="Geode Abacus Game Board"></canvas>
+      </main>
+
+      <footer class="game-action-bar glass-panel">
+        <div class="controls-hint">
+          <span>Drag or click beads</span>
+          <span>&bull;</span>
+          <span>Keys: <code>&uarr;&darr;</code> select rod, <code>&larr;&rarr;</code> slide, <code>Space</code> verify</span>
+        </div>
+        <div class="action-buttons">
+          <button id="btn-hint" class="btn btn-ghost btn-sm" type="button">Hint</button>
+          <button id="btn-check-sum" class="btn btn-primary btn-sm" type="button">Verify Sum</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="overlay-pause" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="modal-card glass-panel">
+        <h2 id="pause-title" class="modal-title">Cavern Paused</h2>
+        <p class="modal-text">The resonant crystals are held in stasis.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-pause-restart" class="btn btn-secondary" type="button">Restart Level</button>
+          <button id="btn-pause-levels" class="btn btn-ghost" type="button">Level Selection</button>
+          <button id="btn-pause-home" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETED OVERLAY -->
+    <div id="overlay-complete" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+      <div class="modal-card glass-panel modal-card--success">
+        <div id="complete-stars" class="stars-display" aria-label="Stars earned">&#9733;&#9733;&#9733;</div>
+        <h2 id="complete-title" class="modal-title">Chamber Harmonized!</h2>
+        <p id="complete-subtitle" class="modal-text">Level cleared with crystalline precision.</p>
+        <div id="complete-stats" class="stats-breakdown"></div>
+        <div class="modal-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">Next Level &rarr;</button>
+          <button id="btn-complete-replay" class="btn btn-secondary" type="button">Replay</button>
+          <button id="btn-complete-home" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER OVERLAY -->
+    <div id="overlay-gameover" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+      <div class="modal-card glass-panel modal-card--danger">
+        <h2 id="gameover-title" class="modal-title">Resonance Shattered</h2>
+        <p id="gameover-reason" class="modal-text">The crystal energy destabilized.</p>
+        <div id="gameover-stats" class="stats-breakdown"></div>
+        <div class="modal-actions">
+          <button id="btn-retry-level" class="btn btn-primary" type="button">Try Again</button>
+          <button id="btn-gameover-levels" class="btn btn-secondary" type="button">Level Selection</button>
+          <button id="btn-gameover-home" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL VICTORY OVERLAY (LEVEL 5) -->
+    <div id="overlay-victory" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+      <div class="modal-card glass-panel modal-card--victory">
+        <div class="victory-crown" aria-hidden="true">&#10022; GEODE MASTER &#10022;</div>
+        <img src="assets/images/crystal-emblem.svg" alt="Geode Master Emblem" width="76" height="76" style="align-self:center;filter:drop-shadow(0 0 18px rgba(168,85,247,0.65));" />
+        <h2 id="victory-title" class="modal-title">Grand Crystal Harmony!</h2>
+        <p class="modal-text">You conquered all five crystal chambers and mastered the Geode Abacus!</p>
+        <div id="victory-stats" class="stats-breakdown"></div>
+        <div class="modal-actions">
+          <button id="btn-victory-replay" class="btn btn-primary" type="button">Play Again</button>
+          <button id="btn-victory-levels" class="btn btn-secondary" type="button">All Chambers</button>
+          <button id="btn-victory-home" class="btn btn-ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Game Scripts (classic defer works cleanly on file:// and HTTP servers) -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/particles.js"></script>
+  <script defer src="js/abacus.js"></script>
+  <script defer src="js/obstacles.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/input.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
