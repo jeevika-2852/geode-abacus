@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEODE ABACUS — Crystal Puzzle Adventure</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -15,19 +15,19 @@
     <!-- START / MAIN MENU SCREEN -->
     <section id="screen-menu" class="screen screen--active" aria-label="Main Menu">
       <div class="menu-container glass-panel">
-        <div class="brand-badge">2D EDUCATIONAL CRYSTAL PUZZLE</div>
+        <div class="brand-badge">A CRYSTAL-POLISHED MATH PUZZLE</div>
         <div class="title-lockup">
           <div class="title-crystal-icon" aria-hidden="true">
             <img src="assets/images/favicon.svg" alt="" width="56" height="56" />
           </div>
           <h1 class="game-title">GEODE ABACUS</h1>
-          <p class="game-subtitle">Harmonize the ancient quartz rods inside the luminous cavern.</p>
+          <p class="game-subtitle">Slide, solve, and shine your way through the crystal caverns.</p>
         </div>
 
         <nav class="menu-actions" aria-label="Primary menu">
           <button id="btn-play" class="btn btn-primary btn-lg" type="button">
             <span class="btn-icon" aria-hidden="true">&#9654;</span>
-            <span>Play</span>
+            <span>Start Adventure</span>
           </button>
           <button id="btn-level-select" class="btn btn-secondary btn-lg" type="button">
             <span class="btn-icon" aria-hidden="true">&#9670;</span>
@@ -43,14 +43,16 @@
           </button>
         </nav>
 
-        <div class="menu-instructions-card" aria-label="Quick Instructions">
-          <h2>Quick Cavern Briefing</h2>
-          <ul>
-            <li><strong>Slide Beads:</strong> Drag beads right across the glowing Quartz Divider (or use Arrow keys / WASD) to add their rod value to the total sum.</li>
-            <li><strong>Hit the Target:</strong> Match the level's exact Target Sum before the cavern timer runs out.</li>
-            <li><strong>Dodge Hazards:</strong> Avoid touching <strong>Red</strong> cycling barriers and moving <strong>Resonant Shards</strong> while sliding beads!</li>
-          </ul>
-        </div>
+        <section class="menu-instructions-card" aria-labelledby="menu-instructions-title">
+          <p class="instructions-eyebrow">YOUR FIRST STEPS</p>
+          <h2 id="menu-instructions-title">How to play</h2>
+          <ol>
+            <li><strong>Move a bead.</strong> Drag or tap it across the glowing divider. Each rod adds its value to your sum.</li>
+            <li><strong>Match the target.</strong> Reach the exact number before the chamber timer runs out.</li>
+            <li><strong>Watch for hazards.</strong> Time your moves around red barriers and roaming crystal shards.</li>
+          </ol>
+          <p class="instructions-controls"><span aria-hidden="true">⌨</span> Keyboard: <kbd>←</kbd> <kbd>→</kbd> move beads <span class="control-divider">·</span> <kbd>↑</kbd> <kbd>↓</kbd> choose a rod</p>
+        </section>
       </div>
     </section>
 
